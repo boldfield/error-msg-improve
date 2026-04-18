@@ -1,0 +1,43 @@
+# Copy to .error-msg-improve.yaml at your repo root to override defaults.
+# All fields are optional; omit a section to get the skill's defaults.
+
+languages:
+  # Restrict the scan. Omit to scan all supported languages: go, python, ts, rust.
+  # only: [go, python]
+
+severity:
+  # Minimum severity to show in the report. One of: red | yellow | green
+  # `green` shows the full scan (noisy); `red` is prioritised-only.
+  min: yellow
+
+skip:
+  # Additional path globs to skip beyond the default test-file exclusions in
+  # PATTERNS.md. Globs are repo-root-relative. Exact-match or **-style
+  # wildcards are fine.
+  paths:
+    - "vendor/**"
+    - "third_party/**"
+    - "generated/**"
+    - "*.pb.go"
+  # Regexes for messages to treat as intentional (skip entirely — the report
+  # won't list them and --apply won't offer to rewrite them). Useful for
+  # user-facing CLI messages that are part of a documented UX.
+  messages:
+    - "^sentinel: "
+    - "^\\[DEBUG\\] "
+
+style:
+  # Per-language style overrides. Omit a language to use the skill's
+  # defaults (see "Style defaults" in PATTERNS.md).
+  go:
+    trailing_period: false   # Go convention: no trailing period.
+    sentence_case: true      # Lowercase first word.
+  python:
+    trailing_period: true
+    sentence_case: false     # Python convention allows capitalised first word.
+  ts:
+    trailing_period: false
+    sentence_case: true
+  rust:
+    trailing_period: false
+    sentence_case: true
