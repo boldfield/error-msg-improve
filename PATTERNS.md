@@ -48,10 +48,14 @@ Capture group 1 is the message literal.
 ### Negative shapes (skip if match)
 
 ```
-# Sentinel declarations at package scope:
+# Sentinel declarations at package scope, both single-line and in-block:
 #   var ErrNotFound = errors.New("not found")
 ^var\s+Err\w+\s*=\s*errors\.New\(
-^\t*var\s+\(\s*$            # and the next ) — variable block with sentinels
+#   var (
+#       ErrNotFound      = errors.New("not found")
+#       ErrAlreadyExists = errors.New("already exists")
+#   )
+^\s+Err\w+\s*=\s*errors\.New\(
 
 # Error type declarations (Error() method bodies contain format strings
 # that are the error, not a message-of-error):
